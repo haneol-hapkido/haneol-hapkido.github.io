@@ -702,6 +702,75 @@
     @media (max-width: 760px) {
       .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     }
+    /* Featured video */
+    .video-featured {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      transition: transform 0.12s ease;
+    }
+    .video-featured:active { transform: scale(0.99); }
+    .video-featured-body { padding: 8px 24px 8px 0; }
+    .video-featured-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      background: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .video-featured-body strong {
+      display: block;
+      font-family: "Do Hyeon", sans-serif;
+      font-weight: 400;
+      font-size: clamp(21px, 2.7vw, 28px);
+      line-height: 1.28;
+      color: #0f172a;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+    .video-featured-body p {
+      margin: 0 0 16px;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      word-break: keep-all;
+    }
+    .video-featured-cta {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    @media (max-width: 760px) {
+      .video-featured { grid-template-columns: 180px minmax(0, 1fr); gap: 18px; }
+      .video-featured-body { padding: 8px 18px 8px 0; }
+    }
+    @media (max-width: 560px) {
+      .video-featured { grid-template-columns: 116px minmax(0, 1fr); gap: 12px; margin-bottom: 14px; }
+      .video-featured-body { padding: 8px 12px 8px 0; }
+      .video-featured-badge { font-size: 11px; padding: 3px 8px; margin-bottom: 6px; }
+      .video-featured-body strong { font-size: 17px; margin-bottom: 5px; }
+      .video-featured-body p { font-size: 12.5px; margin-bottom: 8px; }
+      .video-featured-cta { min-height: 32px; padding: 0 10px; font-size: 12px; }
+      .video-featured .play-btn { width: 42px; height: 42px; margin: -21px 0 0 -21px; }
+      .video-featured .play-btn::before { margin: -8px 0 0 -5px; border-width: 8px 0 8px 13px; }
+      .video-featured .video-dur { right: 6px; bottom: 6px; font-size: 10px; padding: 2px 5px; }
+    }
     .video-card {
       display: block;
       background: var(--surface);
@@ -1259,13 +1328,13 @@
             <span>인형과 나란히 누워 포즈를 맞춰 보는 재미있는 놀이 시간</span>
           </figcaption>
         </figure>
-        <figure class="story-card" data-src="photo-pose.jpg" data-cap="한얼합기도 배너 앞에서 당당하게 포즈를 취한 초등부 아이">
+        <figure class="story-card" data-src="photo-competition.jpg" data-cap="2026 안산시체육회장배 합기도대회 경기장에서 단체 포즈를 취한 한얼합기도 아이들">
           <div class="story-frame">
-            <img src="photo-pose.jpg" alt="한얼합기도 배너 앞에서 파란 띠를 두르고 당당하게 포즈를 취한 남자아이" loading="lazy" />
+            <img src="photo-competition.jpg" alt="2026 안산시체육회장배 합기도대회 경기장 매트 위에서 단체 포즈를 취하는 한얼합기도 아이들" loading="lazy" />
           </div>
           <figcaption>
-            <strong>당당한 한얼 아이</strong>
-            <span>파란 띠를 두르고 배너 앞에서 포즈를 취한 수련생</span>
+            <strong>2026 안산시체육회장배 합기도대회</strong>
+            <span>감골시민홀에서 열린 대회에 함께 참가한 한얼 친구들</span>
           </figcaption>
         </figure>
         <figure class="story-card" data-src="photo-class.jpg" data-cap="수업 시간, 도장 바닥에 앉아 있는 한얼 아이들">
@@ -1277,13 +1346,13 @@
             <span>수업 시간, 도장 바닥에 앉아 잠시 쉬어 가는 한얼 아이들</span>
           </figcaption>
         </figure>
-        <figure class="story-card" data-src="photo-jumprope-2.jpg" data-cap="줄넘기 손잡이를 들고 브이 포즈를 하는 두 아이">
+        <figure class="story-card" data-src="photo-gift.jpg" data-cap="사격게임 행사에서 선물 상자를 들고 브이 포즈를 하는 아이">
           <div class="story-frame">
-            <img src="photo-jumprope-2.jpg" alt="줄넘기 손잡이를 든 채 얼굴 앞에서 브이 포즈를 하는 빨간 도복 여자아이 두 명" loading="lazy" />
+            <img src="photo-gift.jpg" alt="빨간 도복을 입고 선물 상자를 들고 브이 포즈를 하며 환하게 웃는 한얼합기도 여자아이" loading="lazy" />
           </div>
           <figcaption>
-            <strong>오늘도 신나는 줄넘기</strong>
-            <span>줄넘기 손잡이를 들고 브이 포즈를 하는 두 아이</span>
+            <strong>사격게임 행사, 선물 받은 날</strong>
+            <span>도전해서 얻은 선물 상자를 들고 환하게 웃는 아이</span>
           </figcaption>
         </figure>
       </div>
@@ -1296,8 +1365,21 @@
       <div class="sec-head">
         <div class="sec-kicker">HANEOL VIDEO</div>
         <h2 class="sec-title">영상으로 만나는 한얼합기도</h2>
-        <p class="sec-sub">유튜브 쇼츠에 올라온 실제 수업·행사 영상입니다. 카드를 누르면 유튜브에서 바로 재생됩니다.</p>
+        <p class="sec-sub">유튜브 쇼츠에 올라온 실제 수련·수업·행사 영상입니다. 카드를 누르면 유튜브에서 바로 재생됩니다.</p>
       </div>
+      <a class="video-featured" href="https://www.youtube.com/shorts/QTxTOI5uiNU" target="_blank" rel="noopener">
+        <div class="video-frame">
+          <img src="video-basic.jpg" alt="한얼합기도 아이들이 도장에서 줄을 맞춰 기본기와 권술 수련을 하는 모습" />
+          <span class="play-btn" aria-hidden="true"></span>
+          <span class="video-dur">0:21</span>
+        </div>
+        <div class="video-featured-body">
+          <span class="video-featured-badge">대표 수련 영상</span>
+          <strong>기본 발차기부터 호신술까지! 한얼합기도 기본기 수련</strong>
+          <p>기본 발차기 · 낙법 · 권술 1·2형 · 호신술</p>
+          <span class="video-featured-cta">유튜브에서 보기 →</span>
+        </div>
+      </a>
       <div class="video-grid">
         <a class="video-card" href="https://www.youtube.com/shorts/56lUUmp79QY" target="_blank" rel="noopener">
           <div class="video-frame">
