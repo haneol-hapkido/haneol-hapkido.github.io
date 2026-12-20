@@ -43,6 +43,8 @@
       -webkit-font-smoothing: antialiased;
       line-height: 1.58;
       overflow-x: hidden;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -106,10 +108,11 @@
     .nav {
       display: flex;
       align-items: center;
-      gap: 18px;
-      font-size: 14px;
+      gap: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--ink-muted);
+      white-space: nowrap;
     }
     .nav a:hover { color: var(--primary); }
     @media (max-width: 820px) {
@@ -130,6 +133,33 @@
       white-space: nowrap;
     }
     .header-cta:active { transform: scale(0.97); }
+    .header-actions {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .header-tel {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      color: #1e3a8a;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+    @media (max-width: 980px) {
+      .header-tel { display: none; }
+    }
+    @media (max-width: 420px) {
+      .header-cta { padding: 0 12px; font-size: 12.5px; }
+      .brand-title { font-size: 16px; }
+    }
 
     /* Full-width flagship banner */
     .flagship-banner {
@@ -255,6 +285,8 @@
       font-size: 16px;
       color: var(--ink-muted);
       max-width: 48ch;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
     .hero-btns {
       display: flex;
@@ -286,6 +318,10 @@
       color: #1e3a8a;
       border-color: var(--line);
     }
+    .btn-talk {
+      background: #03c75a;
+      color: #ffffff;
+    }
     .hero-meta {
       font-size: 13px;
       color: var(--ink-muted);
@@ -310,7 +346,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center top;
+      object-position: center center;
     }
     .photo-badge {
       position: absolute;
@@ -598,7 +634,144 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center top;
+      object-position: center center;
+    }
+
+    /* Teachers */
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 620px) {
+      .teacher-grid { grid-template-columns: 1fr; }
+    }
+    .teacher-card {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+    }
+    .teacher-avatar {
+      flex: 0 0 auto;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid var(--accent);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-family: "Do Hyeon", sans-serif;
+      font-size: 24px;
+      line-height: 1;
+    }
+    .teacher-role {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .teacher-card h3 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .teacher-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    /* Videos */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 760px) {
+      .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    }
+    .video-card {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease;
+    }
+    .video-card:active { transform: scale(0.98); }
+    .video-frame {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      overflow: hidden;
+      background: #0f172a;
+    }
+    .video-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .play-btn {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 54px;
+      height: 54px;
+      margin: -27px 0 0 -27px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.35);
+    }
+    .play-btn::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      margin: -10px 0 0 -6px;
+      border-style: solid;
+      border-width: 10px 0 10px 17px;
+      border-color: transparent transparent transparent var(--accent);
+    }
+    .video-dur {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .video-meta {
+      padding: 12px 14px 14px;
+    }
+    .video-meta strong {
+      display: block;
+      font-size: 14px;
+      line-height: 1.4;
+      color: #0f172a;
+      margin-bottom: 3px;
+    }
+    .video-meta span {
+      display: block;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+    .video-more {
+      text-align: center;
+      margin-top: 22px;
     }
 
     /* Contact & Map */
@@ -634,7 +807,18 @@
       font-weight: 700;
       color: #0f172a;
       word-break: keep-all;
+      overflow-wrap: break-word;
     }
+    .info-link {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .info-link:hover { text-decoration: underline; }
+    .sns-btn.talk { background: #e9fbf0; border-color: #9be3b8; color: #067a3a; }
+    .sns-btn.talk span { color: #0b8a45; }
     .sns-grid {
       display: grid;
       gap: 10px;
@@ -775,11 +959,16 @@
         <a href="#values">교육 철학</a>
         <a href="#program">교육 프로그램</a>
         <a href="#classes">수련 대상</a>
+        <a href="#teachers">지도진</a>
         <a href="#schedule">수업시간표</a>
         <a href="#story">도장 이야기</a>
+        <a href="#videos">영상</a>
         <a href="#contact">오시는 길</a>
       </nav>
-      <a class="header-cta" href="tel:010-4177-5442">상담 전화</a>
+      <div class="header-actions">
+        <a class="header-tel" href="tel:010-4177-5442">전화 상담</a>
+        <a class="header-cta" href="https://booking.naver.com/booking/6/bizes/1083315" target="_blank" rel="noopener">무료체험 예약</a>
+      </div>
     </div>
   </header>
 
@@ -809,6 +998,7 @@
         <div class="hero-btns">
           <a class="btn btn-red" href="https://booking.naver.com/booking/6/bizes/1083315" target="_blank" rel="noopener">무료 체험수업 예약하기</a>
           <a class="btn btn-outline" href="#schedule">수업시간 확인</a>
+          <a class="btn btn-talk" href="https://talk.naver.com/W5X8F9" target="_blank" rel="noopener">네이버 톡톡 상담</a>
         </div>
         <div class="hero-meta">
           <span><strong>호신술 · 낙법 · 발차기 · 인성교육</strong></span>
@@ -816,9 +1006,9 @@
         </div>
       </div>
 
-      <div class="hero-photo-frame" data-src="photo-yeonsu.jpg" data-cap="제20차 대한민국 합기도 무무관 중앙연합회 사범연수교육 수료">
-        <img src="photo-yeonsu.jpg" alt="제20차 대한민국 합기도 무무관 중앙연합회 사범연수교육 수료 단체 사진" />
-        <div class="photo-badge">크게 보기 · 사범연수교육 수료</div>
+      <div class="hero-photo-frame" data-src="photo-jjimjil.jpg" data-cap="24시 한얼 찜질방 특별 행사 단체 사진">
+        <img src="photo-jjimjil.jpg" alt="24시 한얼 찜질방 배너 앞에서 노란 양머리 수건을 쓰고 단체로 사진을 찍는 한얼합기도 아이들" />
+        <div class="photo-badge">크게 보기 · 24시 한얼 찜질방</div>
       </div>
     </div>
   </section>
@@ -925,8 +1115,37 @@
     </div>
   </section>
 
+  <!-- Teachers -->
+  <section class="band" id="teachers">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">INSTRUCTORS</div>
+        <h2 class="sec-title">아이들을 직접 지도하는 지도진</h2>
+        <p class="sec-sub">JTA 명지대 한얼합기도 안산선부점은 관장님과 여자 사범님이 함께 아이들 수업을 직접 지도합니다.</p>
+      </div>
+      <div class="teacher-grid">
+        <article class="teacher-card">
+          <div class="teacher-avatar" aria-hidden="true">관</div>
+          <div>
+            <div class="teacher-role">관장님</div>
+            <h3>이용준 관장님</h3>
+            <p>JTA 명지대 한얼합기도 안산선부점 관장으로, 유아·초등 눈높이에 맞춰 안전하게 수업을 지도합니다.</p>
+          </div>
+        </article>
+        <article class="teacher-card">
+          <div class="teacher-avatar" aria-hidden="true">사</div>
+          <div>
+            <div class="teacher-role">사범님</div>
+            <h3>여자 사범님</h3>
+            <p>관장님과 함께 아이들 수업을 직접 지도합니다.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- Timetable -->
-  <section class="band" id="schedule">
+  <section class="band band-tint" id="schedule">
     <div class="container">
       <div class="sec-head">
         <div class="sec-kicker">TIMETABLE</div>
@@ -992,7 +1211,7 @@
   </section>
 
   <!-- Gallery / Story -->
-  <section class="band band-tint" id="story">
+  <section class="band" id="story">
     <div class="container">
       <div class="sec-head">
         <div class="sec-kicker">HANEOL STORY</div>
@@ -1011,22 +1230,118 @@
       <div class="story-grid">
         <figure class="story-card" data-src="photo-yeonsu.jpg" data-cap="제20차 대한민국 합기도 무무관 중앙연합회 사범연수교육 수료">
           <div class="story-frame">
-            <img src="photo-yeonsu.jpg" alt="사범연수교육 수료 단체 사진" />
+            <img src="photo-yeonsu.jpg" alt="제20차 대한민국 합기도 무무관 중앙연합회 사범연수교육에서 수료증을 들고 기념 촬영을 하는 아이들" loading="lazy" />
           </div>
           <figcaption>
             <strong>사범연수교육 수료</strong>
             <span>아이들이 직접 참여해 수료증을 받은 뜻깊은 현장</span>
           </figcaption>
         </figure>
-        <figure class="story-card" data-src="photo-jjimjil.jpg" data-cap="24시 한얼 찜질방 특별 행사">
+        <figure class="story-card" data-src="photo-jumprope.jpg" data-cap="합기도 도장에서 줄넘기까지! 줄넘기 손잡이를 들고 브이 포즈를 하는 아이들">
           <div class="story-frame">
-            <img src="photo-jjimjil.jpg" alt="24시 한얼 찜질방 행사 단체 사진" />
+            <img src="photo-jumprope.jpg" alt="빨간 합기도복을 입고 줄넘기 손잡이를 든 채 브이 포즈를 하는 한얼합기도 아이들" loading="lazy" />
           </div>
           <figcaption>
-            <strong>24시 한얼 찜질방</strong>
-            <span>웃음과 추억이 가득했던 한얼합기도 특별 행사</span>
+            <strong>합기도 도장에서 줄넘기까지!</strong>
+            <span>줄넘기 손잡이를 양손에 들고 환하게 웃는 빨간 도복 아이들</span>
           </figcaption>
         </figure>
+        <figure class="story-card" data-src="photo-orangutan.jpg" data-cap="오랑우탄 인형 포즈 따라하기 — 인형 옆에 나란히 누워 포즈를 취한 아이">
+          <div class="story-frame">
+            <img src="photo-orangutan.jpg" alt="도장 바닥에 오랑우탄 인형과 나란히 누워 같은 포즈를 취하고 있는 빨간 도복 여자아이" loading="lazy" />
+          </div>
+          <figcaption>
+            <strong>오랑우탄 인형 포즈 따라하기</strong>
+            <span>인형과 나란히 누워 포즈를 맞춰 보는 재미있는 놀이 시간</span>
+          </figcaption>
+        </figure>
+        <figure class="story-card" data-src="photo-pose.jpg" data-cap="한얼합기도 배너 앞에서 당당하게 포즈를 취한 초등부 아이">
+          <div class="story-frame">
+            <img src="photo-pose.jpg" alt="한얼합기도 배너 앞에서 파란 띠를 두르고 당당하게 포즈를 취한 남자아이" loading="lazy" />
+          </div>
+          <figcaption>
+            <strong>당당한 한얼 아이</strong>
+            <span>파란 띠를 두르고 배너 앞에서 포즈를 취한 수련생</span>
+          </figcaption>
+        </figure>
+        <figure class="story-card" data-src="photo-class.jpg" data-cap="수업 시간, 도장 바닥에 앉아 있는 한얼 아이들">
+          <div class="story-frame">
+            <img src="photo-class.jpg" alt="도장 바닥에 앉아 카메라를 바라보는 한얼합기도 아이들과 뒤편에 앉아 있는 친구들" loading="lazy" />
+          </div>
+          <figcaption>
+            <strong>도장에 모인 아이들</strong>
+            <span>수업 시간, 도장 바닥에 앉아 잠시 쉬어 가는 한얼 아이들</span>
+          </figcaption>
+        </figure>
+        <figure class="story-card" data-src="photo-jumprope-2.jpg" data-cap="줄넘기 손잡이를 들고 브이 포즈를 하는 두 아이">
+          <div class="story-frame">
+            <img src="photo-jumprope-2.jpg" alt="줄넘기 손잡이를 든 채 얼굴 앞에서 브이 포즈를 하는 빨간 도복 여자아이 두 명" loading="lazy" />
+          </div>
+          <figcaption>
+            <strong>오늘도 신나는 줄넘기</strong>
+            <span>줄넘기 손잡이를 들고 브이 포즈를 하는 두 아이</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Videos -->
+  <section class="band band-tint" id="videos">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">HANEOL VIDEO</div>
+        <h2 class="sec-title">영상으로 만나는 한얼합기도</h2>
+        <p class="sec-sub">유튜브 쇼츠에 올라온 실제 수업·행사 영상입니다. 카드를 누르면 유튜브에서 바로 재생됩니다.</p>
+      </div>
+      <div class="video-grid">
+        <a class="video-card" href="https://www.youtube.com/shorts/56lUUmp79QY" target="_blank" rel="noopener">
+          <div class="video-frame">
+            <img src="video-gangnam.jpg" alt="운동이 끝나고 강남스타일 춤을 함께 추는 한얼합기도 아이들" loading="lazy" />
+            <span class="play-btn" aria-hidden="true"></span>
+            <span class="video-dur">0:10</span>
+          </div>
+          <div class="video-meta">
+            <strong>운동 끝나고 오빤 강남스타일!</strong>
+            <span>다 같이 추는 한얼 아이들</span>
+          </div>
+        </a>
+        <a class="video-card" href="https://www.youtube.com/shorts/z2WX1HJw6_o" target="_blank" rel="noopener">
+          <div class="video-frame">
+            <img src="video-jjimjil.jpg" alt="24시 한얼 찜질방에서 양머리 수건을 쓰고 간식을 먹으며 노는 한얼합기도 아이들" loading="lazy" />
+            <span class="play-btn" aria-hidden="true"></span>
+            <span class="video-dur">1:33</span>
+          </div>
+          <div class="video-meta">
+            <strong>24시 한얼 찜질방 오픈!</strong>
+            <span>양머리 수건 쓰고 먹고 노는 한얼 아이들</span>
+          </div>
+        </a>
+        <a class="video-card" href="https://www.youtube.com/shorts/1XU4nf1Dg0I" target="_blank" rel="noopener">
+          <div class="video-frame">
+            <img src="video-camp.jpg" alt="피자와 저녁 식사를 함께 먹으며 브이 포즈를 하는 한얼합기도 아이들" loading="lazy" />
+            <span class="play-btn" aria-hidden="true"></span>
+            <span class="video-dur">1:32</span>
+          </div>
+          <div class="video-meta">
+            <strong>초등부 합숙 시작!</strong>
+            <span>놀이부터 베개싸움까지</span>
+          </div>
+        </a>
+        <a class="video-card" href="https://www.youtube.com/shorts/FyuJWD9wiik" target="_blank" rel="noopener">
+          <div class="video-frame">
+            <img src="video-waterpark.jpg" alt="가평 물놀이 현장에서 튜브를 타고 있는 한얼합기도 중·고등부 아이들" loading="lazy" />
+            <span class="play-btn" aria-hidden="true"></span>
+            <span class="video-dur">1:28</span>
+          </div>
+          <div class="video-meta">
+            <strong>중·고등부 한얼 빠지 캠프</strong>
+            <span>가평 물놀이 현장</span>
+          </div>
+        </a>
+      </div>
+      <div class="video-more">
+        <a class="btn btn-outline" href="https://www.youtube.com/channel/UCpyefpNC_Sgt2oWE9rCwwug" target="_blank" rel="noopener">유튜브 채널 영상 더 보기 →</a>
       </div>
     </div>
   </section>
@@ -1044,7 +1359,7 @@
         <div class="contact-card">
           <div class="info-row">
             <div class="info-label">주소</div>
-            <div class="info-value">경기도 안산시 단원구 달미로 96-1, 2층 (선부중학교 맞은편)</div>
+            <div class="info-value">경기도 안산시 단원구 달미로 96-1, 2층 (선부중학교 맞은편)<br /><a class="info-link" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%95%88%EC%82%B0%EC%8B%9C%20%EB%8B%A8%EC%9B%90%EA%B5%AC%20%EB%8B%AC%EB%AF%B8%EB%A1%9C%2096-1" target="_blank" rel="noopener">네이버 지도에서 보기 →</a></div>
           </div>
           <div class="info-row">
             <div class="info-label">운영 시간</div>
@@ -1057,12 +1372,14 @@
           <div class="info-row" style="display:flex; gap:10px; flex-wrap:wrap; padding-top:16px;">
             <a class="btn btn-red" style="flex:1 1 180px;" href="https://booking.naver.com/booking/6/bizes/1083315" target="_blank" rel="noopener">네이버 무료체험 예약</a>
             <a class="btn btn-outline" style="flex:1 1 140px;" href="tel:010-4177-5442">전화 상담하기</a>
+            <a class="btn btn-talk" style="flex:1 1 180px;" href="https://talk.naver.com/W5X8F9" target="_blank" rel="noopener">네이버 톡톡 상담</a>
           </div>
         </div>
 
         <div class="contact-card">
           <div class="info-label" style="margin-bottom:12px;">공식 SNS · 지도 바로가기</div>
           <div class="sns-grid">
+            <a class="sns-btn talk" href="https://talk.naver.com/W5X8F9" target="_blank" rel="noopener">네이버 톡톡 상담 <span>채팅으로 문의 →</span></a>
             <a class="sns-btn" href="https://www.instagram.com/haneolhapkido/" target="_blank" rel="noopener">인스타그램 <span>@haneolhapkido →</span></a>
             <a class="sns-btn" href="https://blog.naver.com/powekang1" target="_blank" rel="noopener">네이버 블로그 <span>수련 이야기 →</span></a>
             <a class="sns-btn" href="https://www.youtube.com/channel/UCpyefpNC_Sgt2oWE9rCwwug" target="_blank" rel="noopener">유튜브 쇼츠 <span>명지대한얼합기도 →</span></a>
@@ -1087,8 +1404,10 @@
       <a href="#values">교육 철학</a>
       <a href="#program">교육 프로그램</a>
       <a href="#classes">수련 대상</a>
+      <a href="#teachers">지도진</a>
       <a href="#schedule">수업시간표</a>
       <a href="#story">도장 이야기</a>
+      <a href="#videos">영상</a>
       <a href="#contact">오시는 길 · 예약</a>
     </div>
     <button type="button" class="fab-btn" id="fabBtn" aria-expanded="false">☰ 바로가기</button>
